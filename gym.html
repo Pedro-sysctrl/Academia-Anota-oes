@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SOLO // HOME PROTOCOL</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+*{box-sizing:border-box}
+
+:root{
+  --bg:#080d08;
+  --panel:#0d160d;
+  --green:#a8ff38;
+  --green2:#79d52b;
+  --dim:#527d32;
+  --line:rgba(168,255,56,.30);
+  --text:#c9ff82;
+  --danger:#ff6347;
+}
+
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--green);font-family:"Share Tech Mono",monospace}
+
+body{
+  overflow-x:hidden;
+  background:
+    radial-gradient(circle at 50% 20%,rgba(90,180,40,.08),transparent 40%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px),
+    #080d08;
+}
+
+body:after{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:100;
+  background:linear-gradient(rgba(255,255,255,.015) 50%,transparent 50%);
+  background-size:100% 4px;
+  mix-blend-mode:screen;
+}
+
+.app{width:min(1120px,calc(100% - 28px));margin:auto;padding:24px 0 55px}
+
+.topbar{
+  border:2px solid var(--green2);
+  min-height:74px;padding:16px 24px;
+  display:flex;align-items:center;gap:20px;
+  box-shadow:0 0 14px rgba(168,255,56,.08);
+}
+
+.logo{
+  width:43px;height:43px;border:2px solid var(--green);
+  border-radius:50%;display:grid;place-items:center;
+  font-size:22px;flex:none;
+}
+
+.topbar strong{font-size:18px;letter-spacing:1px}
+.topbar span{display:block;color:var(--text);font-size:13px;margin-top:5px}
+
+.status{margin-left:auto;font-size:12px;color:var(--green2)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green);margin-right:7px}
+
+.grid{
+  margin-top:24px;
+  border:1px solid var(--line);
+  background-image:
+    linear-gradient(var(--line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:48px 48px;
+  position:relative;
+  overflow:hidden;
+}
+
+.grid:before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 45%,rgba(168,255,56,.13),transparent 32%);
+  pointer-events:none;
+}
+
+.hero{min-height:405px;padding:48px 34px;position:relative}
+.eyebrow{font-size:13px;letter-spacing:2px;color:var(--green2)}
+h1{font-size:clamp(36px,6vw,72px);line-height:.95;margin:18px 0 26px;max-width:650px}
+.hero p{max-width:590px;color:var(--text);font-size:16px;line-height:1.7}
+
+.globe{
+  position:absolute;right:-115px;top:55px;width:410px;height:410px;
+  border:3px solid var(--green);border-radius:50%;
+  opacity:.75;
+  box-shadow:inset 0 0 30px rgba(168,255,56,.06),0 0 20px rgba(168,255,56,.08);
+}
+.globe:before,.globe:after{
+  content:"";position:absolute;inset:9%;
+  border:2px solid var(--green);border-radius:50%;
+  transform:rotate(25deg) scaleX(.45);
+}
+.globe:after{transform:rotate(-25deg) scaleX(.45)}
+.globe .equator{position:absolute;left:-2%;right:-2%;top:47%;height:2px;background:var(--green);box-shadow:0 0 5px var(--green)}
+.globe .pole{position:absolute;left:50%;top:4%;bottom:4%;width:2px;background:var(--green)}
+
+.cta{
+  background:var(--green);color:#081008;padding:14px 22px;
+  font-family:inherit;font-weight:bold;font-size:15px;
+  border:0;cursor:pointer;margin-top:10px;
+  box-shadow:5px 5px 0 #35551d;
+  transition:.15s;
+}
+.cta:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #35551d}
+button:focus{outline:2px dashed var(--green);outline-offset:3px}
+
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--line);border-top:1px solid var(--line)
+}
+.stat{background:var(--panel);padding:22px}
+.stat small{color:#729b50}
+.stat strong{display:block;font-size:29px;margin-top:7px}
+
+.section{margin-top:24px}
+.section-head{
+  display:flex;justify-content:space-between;align-items:end;
+  border-bottom:1px solid var(--green);padding:0 0 12px;margin-bottom:14px
+}
+.section-head h2{margin:0;font-size:24px}
+.section-head span{font-size:12px;color:var(--dim)}
+
+.missions{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px
+}
+.mission{
+  border:1px solid var(--line);background:rgba(8,16,8,.88);
+  padding:18px;position:relative;transition:.2s
+}
+.mission:hover{border-color:var(--green);box-shadow:0 0 15px rgba(168,255,56,.08)}
+.mission.done{opacity:.55}
+.mission.done:after{
+  content:"COMPLETED";position:absolute;right:14px;top:14px;
+  font-size:10px;border:1px solid var(--green);padding:4px 7px
+}
+.mission-top{display:flex;gap:14px;align-items:flex-start}
+.mission-icon{font-size:25px;border:1px solid var(--line);width:45px;height:45px;display:grid;place-items:center}
+.mission h3{margin:0 0 7px;font-size:18px}
+.mission p{margin:0;color:var(--text);font-size:13px;line-height:1.5}
+.mission-meta{margin-top:15px;display:flex;align-items:center;justify-content:space-between}
+.reward{color:var(--green2);font-size:12px}
+.mission button{
+  background:transparent;border:1px solid var(--green);color:var(--green);
+  padding:8px 12px;font:inherit;font-size:12px
+}
+.mission button:hover{background:var(--green);color:#081008}
+
+.progress{height:6px;background:#192518;margin-top:13px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--green);width:0%;transition:.3s}
+
+.exercise-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.exercise{
+  border:1px solid var(--line);padding:18px;background:var(--panel)
+}
+.exercise .num{font-size:12px;color:var(--dim)}
+.exercise h3{margin:9px 0;font-size:20px}
+.exercise p{color:var(--text);font-size:12px;min-height:36px}
+.exercise-info{display:flex;justify-content:space-between;color:var(--green2);font-size:12px;border-top:1px dotted var(--line);padding-top:12px}
+.exercise button{width:100%;margin-top:15px;background:transparent;color:var(--green);border:1px solid var(--line);padding:10px;font:inherit}
+.exercise button:hover{border-color:var(--green)}
+
+.workout{
+  display:none;margin-top:24px;border:2px solid var(--green);padding:25px;background:#081008
+}
+.workout.active{display:block}
+.workout-head{display:flex;justify-content:space-between}
+.workout h2{margin:0;font-size:25px}
+.timer{font-size:58px;text-align:center;margin:24px 0 10px;text-shadow:0 0 12px rgba(168,255,56,.25)}
+.timer-label{text-align:center;color:var(--dim);font-size:12px}
+.workout-controls{display:flex;gap:10px;justify-content:center;margin-top:20px}
+.workout-controls button{font:inherit;padding:12px 18px;border:1px solid var(--green);background:transparent;color:var(--green)}
+.workout-controls .primary{background:var(--green);color:#081008}
+
+.footer{
+  border-top:1px solid var(--green2);margin-top:30px;padding-top:14px;
+  font-size:12px;color:var(--green2);display:flex;justify-content:space-between
+}
+
+.toast{
+  position:fixed;right:20px;bottom:20px;background:#101d0d;
+  border:1px solid var(--green);padding:14px 18px;z-index:200;
+  transform:translateY(120px);transition:.25s;max-width:320px
+}
+.toast.show{transform:translateY(0)}
+
+
+.level-box{
+  border:1px solid var(--green);
+  background:rgba(8,16,8,.92);
+  padding:18px;
+  display:flex;
+  gap:20px;
+  align-items:center;
+  box-shadow:0 0 18px rgba(168,255,56,.05);
+}
+.level-number{
+  width:78px;
+  height:78px;
+  border:2px solid var(--green);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  box-shadow:inset 0 0 15px rgba(168,255,56,.08);
+}
+.level-number span{
+  font-size:10px;
+  color:var(--dim);
+}
+.level-number strong{
+  font-size:36px;
+  line-height:1;
+}
+.level-main{flex:1}
+.level-top,.level-bottom{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  font-size:12px;
+}
+.level-top{color:var(--green)}
+.level-bottom{color:var(--dim);margin-top:8px}
+.level-progress{
+  height:12px;
+  background:#162313;
+  border:1px solid var(--line);
+  margin-top:10px;
+  overflow:hidden;
+}
+.level-progress i{
+  display:block;
+  height:100%;
+  width:0%;
+  background:var(--green);
+  box-shadow:0 0 12px rgba(168,255,56,.45);
+  transition:width .5s ease;
+}
+.level-up{
+  animation:levelFlash .8s ease;
+}
+@keyframes levelFlash{
+  0%{box-shadow:0 0 0 rgba(168,255,56,0)}
+  40%{box-shadow:0 0 35px rgba(168,255,56,.8)}
+  100%{box-shadow:0 0 0 rgba(168,255,56,0)}
+}
+
+@media(max-width:800px){
+  .globe{opacity:.18;right:-180px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .missions,.exercise-list{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+  .level-box{padding:14px;gap:12px}
+  .level-number{width:65px;height:65px}
+  .level-number strong{font-size:30px}
+  .level-top,.level-bottom{font-size:10px}
+  .app{width:min(100% - 18px,1120px)}
+  .topbar{padding:14px}
+  .status{display:none}
+  .hero{padding:30px 20px;min-height:450px}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:15px}
+  .stat strong{font-size:23px}
+  .footer{flex-direction:column;gap:8px}
+}
+
+.mission-filters,.exercise-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filter-btn{font:inherit;font-size:11px;padding:8px 12px;color:var(--green);background:transparent;border:1px solid var(--line);cursor:pointer}
+.filter-btn.active,.filter-btn:hover{color:#081008;background:var(--green);border-color:var(--green)}
+.mission-type{display:inline-block;font-size:9px;letter-spacing:1px;color:var(--dim);border:1px solid var(--line);padding:3px 6px;margin-bottom:7px}
+.mission.locked{opacity:.45}.mission.done{border-color:var(--green2)}
+.exercise{position:relative}.exercise-badge{position:absolute;right:12px;top:12px;font-size:9px;color:var(--green2);border:1px solid var(--line);padding:3px 5px}
+.exercise-icon{height:72px;width:72px;border:1px solid var(--line);display:grid;place-items:center;font-size:30px;margin:8px 0 12px;background:rgba(168,255,56,.025)}
+.exercise p{min-height:54px}.exercise-extra{display:flex;justify-content:space-between;color:var(--dim);font-size:10px;margin-top:10px}.xp-chip{color:var(--green2)}
+.level-milestones{margin-top:14px;display:flex;gap:7px;overflow:auto;padding-bottom:3px}
+.milestone{min-width:72px;border:1px solid var(--line);padding:8px;text-align:center;font-size:9px;color:var(--dim)}
+.milestone.unlocked{color:var(--green);border-color:var(--green)}.milestone strong{display:block;font-size:14px;margin-bottom:4px}
+.empty-state{grid-column:1/-1;border:1px dashed var(--line);padding:25px;color:var(--dim);text-align:center}
+.level-up{animation:levelFlash .8s ease}@keyframes levelFlash{40%{box-shadow:0 0 35px rgba(168,255,56,.8)}}
+
+
+/* ===== AGENT PROFILE / ACHIEVEMENTS ===== */
+.agent-panel{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+.agent-card,.achievement-card,.unlock-card{border:1px solid var(--line);background:rgba(0,0,0,.12)}
+.agent-card{padding:20px;position:relative;overflow:hidden}
+.agent-card:after{content:"LOCAL // ENCRYPTED";position:absolute;right:-28px;top:14px;transform:rotate(45deg);font-size:8px;color:var(--green);border:1px solid var(--line);padding:4px 35px}
+.agent-id{display:flex;align-items:center;gap:16px}
+.agent-avatar{width:86px;height:86px;border:1px solid var(--green);display:grid;place-items:center;font-size:42px;color:var(--green);box-shadow:0 0 22px rgba(168,255,56,.08)}
+.agent-label{font-size:9px;color:var(--dim);letter-spacing:2px}
+.agent-name{font-size:27px;margin:5px 0;color:var(--green)}
+.agent-rank{font-size:11px;color:var(--green2);letter-spacing:2px}
+.agent-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.agent-stat{border-top:1px solid var(--line);padding-top:10px}
+.agent-stat small{display:block;color:var(--dim);font-size:8px}.agent-stat strong{display:block;margin-top:5px;font-size:18px}
+.agent-xp{margin-top:18px}
+.agent-xp-head{display:flex;justify-content:space-between;font-size:10px;color:var(--dim);margin-bottom:7px}
+.achievement-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.achievement-card{padding:14px;min-height:118px;transition:.2s}
+.achievement-card.unlocked{border-color:var(--green);box-shadow:0 0 16px rgba(168,255,56,.05)}
+.achievement-card.locked{opacity:.42}
+.achievement-icon{font-size:22px;color:var(--green);margin-bottom:8px}
+.achievement-card h3{font-size:12px;margin:0 0 5px}
+.achievement-card p{font-size:10px;margin:0;color:var(--dim);line-height:1.45}
+.achievement-status{font-size:8px;letter-spacing:1px;margin-top:10px;color:var(--green2)}
+.unlocks{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.unlock-card{padding:12px;text-align:center}
+.unlock-card .unlock-lvl{font-size:16px;color:var(--green)}
+.unlock-card .unlock-name{font-size:8px;color:var(--dim);margin-top:4px}
+.unlock-card.unlocked{border-color:var(--green)}
+@media(max-width:800px){.agent-panel{grid-template-columns:1fr}.achievement-grid{grid-template-columns:1fr 1fr}.unlocks{grid-template-columns:repeat(2,1fr)}}
+
+
+/* ===== MOBILE / TOUCH OPTIMIZATION ===== */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden}
+button,.filter-btn{min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+input,button{font-size:16px}
+img,svg,canvas{max-width:100%}
+@media (max-width:700px){
+  body{font-size:14px}
+  .container,.wrap,.main,.content{width:100%;max-width:100%;padding-left:12px;padding-right:12px}
+  header{padding:12px!important}
+  .nav,.header-nav,.topbar{gap:6px!important;flex-wrap:wrap}
+  .section{margin-bottom:22px}
+  .section-head{gap:8px;align-items:flex-start}
+  .section-head h2{font-size:14px}
+  .section-head span{font-size:8px;text-align:right}
+  .level-card,.level-panel,.level{grid-template-columns:1fr!important}
+  .agent-panel{grid-template-columns:1fr}
+  .agent-meta{grid-template-columns:repeat(3,1fr);gap:5px}
+  .agent-stat strong{font-size:15px}
+  .agent-name{font-size:22px}
+  .agent-avatar{width:70px;height:70px;font-size:34px}
+  .missions,.exercise-list{grid-template-columns:1fr!important}
+  .mission,.exercise{width:100%;min-width:0}
+  .mission-top{gap:10px}
+  .mission h3,.exercise h3{font-size:13px}
+  .mission-meta{gap:6px;flex-wrap:wrap}
+  .mission-meta button{width:100%;margin-top:3px}
+  .exercise-icon{height:64px;width:64px}
+  .exercise button{width:100%}
+  .exercise-filters,.mission-filters{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+  .filter-btn{width:100%;padding:8px 5px;font-size:10px}
+  .achievement-grid{grid-template-columns:1fr}
+  .unlocks{grid-template-columns:repeat(2,1fr)}
+  .level-milestones{gap:6px}
+  .milestone{min-width:67px}
+  .workout-panel,.modal,.overlay{padding:14px!important}
+  #workoutPanel{padding:12px}
+  .timer{font-size:clamp(52px,18vw,100px)!important}
+  .workout-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .workout-controls button{width:100%}
+  .progress{height:7px}
+  .toast{left:12px!important;right:12px!important;width:auto!important;text-align:center}
+}
+@media (max-width:390px){
+  .agent-meta{grid-template-columns:1fr}
+  .agent-stat{display:flex;justify-content:space-between;align-items:center}
+  .unlocks{grid-template-columns:1fr 1fr}
+  .filter-btn{font-size:9px}
+}
+
+</style>
+</head>
+
+<body style="padding-bottom:env(safe-area-inset-bottom);">
+<div class="app">
+
+  <header class="topbar">
+    <div class="logo">✺</div>
+    <div>
+      <strong>SOLO // HOME PROTOCOL</strong>
+      <span>TRAIN ALONE. BUILD YOURSELF.</span>
+    </div>
+    <div class="status"><span class="dot"></span>SYSTEM ONLINE</div>
+  </header>
+
+  <main>
+
+    <section class="grid hero">
+      <div style="position:relative;z-index:2">
+        <div class="eyebrow">PERSONAL FITNESS // LOCAL MODE</div>
+        <h1>YOUR BODY.<br>YOUR SPACE.</h1>
+        <p>
+          Um sistema de treino feito para quem quer evoluir em casa,
+          sem academia e sem depender de ninguém. Complete missões,
+          mantenha sua sequência e construa disciplina.
+        </p>
+        <button class="cta" onclick="startWorkout()">INICIAR PROTOCOLO →</button>
+      </div>
+      <div class="globe" aria-hidden="true">
+        <div class="equator"></div><div class="pole"></div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><small>MISSÕES CONCLUÍDAS</small><strong id="completed">0</strong></div>
+      <div class="stat"><small>SEQUÊNCIA</small><strong id="streak">0 🔥</strong></div>
+      <div class="stat"><small>XP TOTAL</small><strong id="xp">0</strong></div>
+      <div class="stat"><small>NÍVEL</small><strong id="level">1</strong></div>
+      <div class="stat"><small>TREINOS</small><strong id="workouts">0</strong></div>
+    </section>
+
+    <section class="section level-panel">
+      <div class="section-head">
+        <h2>LEVEL // PROGRESSÃO</h2>
+        <span id="levelTitle">RECRUIT</span>
+      </div>
+
+      <div class="level-box">
+        <div class="level-number">
+          <span>LVL</span>
+          <strong id="levelBig">1</strong>
+        </div>
+        <div class="level-main">
+          <div class="level-top">
+            <span id="levelRank">RECRUIT</span>
+            <span id="xpProgressText">0 / 100 XP</span>
+          </div>
+          <div class="level-progress"><i id="levelProgress"></i></div>
+          <div class="level-bottom">
+            <span id="levelNext">100 XP para o próximo nível</span>
+            <span id="levelPercent">0%</span>
+          </div>
+          <div class="level-milestones" id="levelMilestones"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>AGENT // PERFIL</h2>
+        <span>LOCAL IDENTITY</span>
+      </div>
+      <div class="agent-panel">
+        <div class="agent-card">
+          <div class="agent-id">
+            <div class="agent-avatar">✺</div>
+            <div>
+              <div class="agent-label">OPERATIVE PROFILE</div>
+              <div class="agent-name" id="agentName">SOLO AGENT</div>
+              <div class="agent-rank" id="agentRank">RECRUIT // LVL 1</div>
+            </div>
+          </div>
+          <div class="agent-meta">
+            <div class="agent-stat"><small>EXERCÍCIOS</small><strong id="agentExercises">0</strong></div>
+            <div class="agent-stat"><small>TREINOS</small><strong id="agentWorkouts">0</strong></div>
+            <div class="agent-stat"><small>SEQUÊNCIA</small><strong id="agentStreak">0</strong></div>
+          </div>
+          <div class="agent-xp">
+            <div class="agent-xp-head"><span>XP // PROGRESSO</span><span id="agentXP">0 XP</span></div>
+            <div class="level-progress"><i id="agentProgress"></i></div>
+          </div>
+          <div class="unlocks" id="unlocks"></div>
+        </div>
+
+        <div class="achievement-grid" id="achievements"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>MISSIONS // MISSÕES</h2>
+        <span id="missionDate"></span>
+      </div>
+      <div class="mission-filters">
+        <button class="filter-btn active" data-mission-filter="all" onclick="setMissionFilter('all')">TODAS</button>
+        <button class="filter-btn" data-mission-filter="daily" onclick="setMissionFilter('daily')">DIÁRIAS</button>
+        <button class="filter-btn" data-mission-filter="progress" onclick="setMissionFilter('progress')">PROGRESSO</button>
+        <button class="filter-btn" data-mission-filter="challenge" onclick="setMissionFilter('challenge')">DESAFIOS</button>
+      </div>
+      <div class="missions" id="missions"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>TRAINING // TREINO</h2>
+        <span id="exerciseCount">SEM EQUIPAMENTO</span>
+      </div>
+      <div class="exercise-filters">
+        <button class="filter-btn active" data-exercise-filter="all" onclick="setExerciseFilter('all')">TODOS</button>
+        <button class="filter-btn" data-exercise-filter="legs" onclick="setExerciseFilter('legs')">PERNAS</button>
+        <button class="filter-btn" data-exercise-filter="upper" onclick="setExerciseFilter('upper')">SUPERIOR</button>
+        <button class="filter-btn" data-exercise-filter="core" onclick="setExerciseFilter('core')">CORE</button>
+        <button class="filter-btn" data-exercise-filter="cardio" onclick="setExerciseFilter('cardio')">CARDIO</button>
+        <button class="filter-btn" data-exercise-filter="mobility" onclick="setExerciseFilter('mobility')">MOBILIDADE</button>
+      </div>
+      <div class="exercise-list" id="exerciseList"></div>
+    </section>
+
+    <section class="workout" id="workoutPanel">
+      <div class="workout-head">
+        <div>
+          <div class="eyebrow">ACTIVE SESSION</div>
+          <h2 id="activeName">AGACHAMENTO</h2>
+        </div>
+        <div id="stepLabel">01 / 06</div>
+      </div>
+
+      <div class="progress"><i id="workoutProgress"></i></div>
+      <div class="timer" id="timer">00:30</div>
+      <div class="timer-label">TEMPO RESTANTE</div>
+
+      <div class="workout-controls">
+        <button onclick="previousExercise()">← VOLTAR</button>
+        <button class="primary" id="pauseBtn" onclick="toggleTimer()">PAUSAR</button>
+        <button onclick="nextExercise()">PRÓXIMO →</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span>CONTROL YOUR BODY. PROTECT YOUR TIME.</span>
+    <span>ALL DATA STORED LOCALLY // NO ACCOUNT REQUIRED</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const exercises = [
+{id:"e01",name:"AGACHAMENTO",desc:"Pernas e glúteos. Desça com controle.",time:40,reps:"15 reps",icon:"▣",cat:"legs",difficulty:"FÁCIL",xp:15},
+{id:"e02",name:"AGACHAMENTO SUMÔ",desc:"Base ampla para pernas e parte interna das coxas.",time:40,reps:"15 reps",icon:"◫",cat:"legs",difficulty:"FÁCIL",xp:15},
+{id:"e03",name:"AFUNDO ALTERNADO",desc:"Alterne as pernas mantendo o tronco estável.",time:45,reps:"10 / lado",icon:"◈",cat:"legs",difficulty:"MÉDIO",xp:20},
+{id:"e04",name:"PONTE DE GLÚTEO",desc:"Eleve o quadril e contraia os glúteos no topo.",time:40,reps:"15 reps",icon:"⌂",cat:"legs",difficulty:"FÁCIL",xp:15},
+{id:"e05",name:"PANTURRILHA",desc:"Suba na ponta dos pés e controle a descida.",time:35,reps:"20 reps",icon:"∧",cat:"legs",difficulty:"FÁCIL",xp:10},
+{id:"e06",name:"FLEXÃO",desc:"Peito, braços e ombros. Corpo alinhado.",time:40,reps:"10 reps",icon:"◆",cat:"upper",difficulty:"MÉDIO",xp:20},
+{id:"e07",name:"FLEXÃO INCLINADA",desc:"Versão acessível usando uma superfície firme.",time:40,reps:"12 reps",icon:"◇",cat:"upper",difficulty:"FÁCIL",xp:15},
+{id:"e08",name:"TRÍCEPS NO BANCO",desc:"Flexione os cotovelos para trás com controle.",time:40,reps:"10 reps",icon:"▰",cat:"upper",difficulty:"MÉDIO",xp:20},
+{id:"e09",name:"SUPERMAN",desc:"Eleve braços e pernas de forma controlada.",time:35,reps:"12 reps",icon:"✦",cat:"upper",difficulty:"FÁCIL",xp:15},
+{id:"e10",name:"PRANCHA",desc:"Contraia abdômen e glúteos mantendo a respiração.",time:35,reps:"30 seg",icon:"◇",cat:"core",difficulty:"MÉDIO",xp:20},
+{id:"e11",name:"PRANCHA LATERAL",desc:"Mantenha o quadril elevado e o corpo alinhado.",time:35,reps:"20s / lado",icon:"◁",cat:"core",difficulty:"MÉDIO",xp:20},
+{id:"e12",name:"ABDOMINAL CURTO",desc:"Eleve os ombros suavemente sem puxar o pescoço.",time:40,reps:"15 reps",icon:"◎",cat:"core",difficulty:"FÁCIL",xp:15},
+{id:"e13",name:"DEAD BUG",desc:"Alterne braços e pernas mantendo a lombar estável.",time:40,reps:"10 / lado",icon:"⊕",cat:"core",difficulty:"MÉDIO",xp:20},
+{id:"e14",name:"POLICHINELO",desc:"Aumente o ritmo cardíaco com movimento contínuo.",time:40,reps:"30 reps",icon:"✣",cat:"cardio",difficulty:"FÁCIL",xp:15},
+{id:"e15",name:"CORRIDA PARADA",desc:"Corra no lugar elevando os joelhos.",time:45,reps:"45 seg",icon:"»",cat:"cardio",difficulty:"MÉDIO",xp:20},
+{id:"e16",name:"MOUNTAIN CLIMBER",desc:"Na prancha, alterne os joelhos em direção ao peito.",time:40,reps:"30 reps",icon:"↯",cat:"cardio",difficulty:"DIFÍCIL",xp:30},
+{id:"e17",name:"BURPEE",desc:"Agache, leve os pés para trás, retorne e salte.",time:45,reps:"8 reps",icon:"⚡",cat:"cardio",difficulty:"DIFÍCIL",xp:30},
+{id:"e18",name:"ALONGAMENTO DE QUADRIL",desc:"Mobilize o quadril suavemente e respire.",time:50,reps:"50 seg",icon:"✺",cat:"mobility",difficulty:"FÁCIL",xp:10},
+{id:"e19",name:"ROTAÇÃO TORÁCICA",desc:"Gire o tronco lentamente sem forçar a amplitude.",time:45,reps:"30s / lado",icon:"⟳",cat:"mobility",difficulty:"FÁCIL",xp:10},
+{id:"e20",name:"MOBILIDADE DE TORNOZELO",desc:"Melhore a amplitude com movimentos controlados.",time:40,reps:"20 / lado",icon:"⌁",cat:"mobility",difficulty:"FÁCIL",xp:10}
+];
+
+const missionTemplates = [
+{id:"m1",type:"daily",icon:"01",title:"FIRST CONTACT",desc:"Complete seu primeiro exercício do dia.",reward:50,goal:1,metric:"todayExercises"},
+{id:"m2",type:"daily",icon:"02",title:"FULL PROTOCOL",desc:"Complete um treino completo.",reward:150,goal:1,metric:"todayWorkout"},
+{id:"m3",type:"daily",icon:"03",title:"30 MINUTES",desc:"Acumule 30 minutos de atividade hoje.",reward:100,goal:1800,metric:"todaySeconds"},
+{id:"m4",type:"daily",icon:"04",title:"NO EXCUSES",desc:"Conclua 3 missões no mesmo dia.",reward:200,goal:3,metric:"todayMissions"},
+{id:"m5",type:"progress",icon:"05",title:"TEN DOWN",desc:"Complete 10 exercícios no total.",reward:100,goal:10,metric:"completedExercises"},
+{id:"m6",type:"progress",icon:"06",title:"HUNDRED",desc:"Acumule 100 minutos de atividade.",reward:300,goal:6000,metric:"totalSeconds"},
+{id:"m7",type:"progress",icon:"07",title:"FIELD AGENT",desc:"Complete 5 treinos completos.",reward:250,goal:5,metric:"workouts"},
+{id:"m8",type:"progress",icon:"08",title:"DISCIPLINE",desc:"Alcance uma sequência de 7 dias.",reward:400,goal:7,metric:"streak"},
+{id:"m9",type:"challenge",icon:"09",title:"LOW PROFILE",desc:"Complete 3 exercícios de mobilidade.",reward:120,goal:3,metric:"mobilityExercises"},
+{id:"m10",type:"challenge",icon:"10",title:"LEGS ONLINE",desc:"Complete 10 exercícios de pernas.",reward:180,goal:10,metric:"legsExercises"},
+{id:"m11",type:"challenge",icon:"11",title:"CORE BREACH",desc:"Complete 10 exercícios de core.",reward:180,goal:10,metric:"coreExercises"},
+{id:"m12",type:"challenge",icon:"12",title:"CARDIO SIGNAL",desc:"Complete 10 exercícios de cardio.",reward:180,goal:10,metric:"cardioExercises"},
+{id:"m13",type:"challenge",icon:"13",title:"UPPER NETWORK",desc:"Complete 10 exercícios superiores.",reward:180,goal:10,metric:"upperExercises"},
+{id:"m14",type:"challenge",icon:"14",title:"NIGHT SHIFT",desc:"Complete um exercício entre 20h e 5h.",reward:100,goal:1,metric:"nightExercise"},
+{id:"m15",type:"challenge",icon:"15",title:"SILENT RUNNER",desc:"Complete um treino sem pausar.",reward:250,goal:1,metric:"unpausedWorkout"},
+{id:"m16",type:"challenge",icon:"16",title:"LEVEL 5",desc:"Chegue ao nível 5.",reward:250,goal:5,metric:"level"}
+];
+let state = JSON.parse(localStorage.getItem("soloFitnessState") || "{}");
+state.xp = state.xp || 0;
+state.completed = state.completed || 0;
+state.workouts = state.workouts || 0;
+state.totalSeconds = state.totalSeconds || 0;
+state.lastDay = state.lastDay || null;
+state.streak = state.streak || 0;
+state.todayExercises = state.todayExercises || 0;
+state.todayMissions = state.todayMissions || 0;
+state.todayWorkout = state.todayWorkout || false;
+state.todaySeconds = state.todaySeconds || 0;
+state.completedExercises = state.completedExercises || 0;
+state.mobilityExercises = state.mobilityExercises || 0;
+state.legsExercises = state.legsExercises || 0;
+state.coreExercises = state.coreExercises || 0;
+state.cardioExercises = state.cardioExercises || 0;
+state.upperExercises = state.upperExercises || 0;
+state.nightExercise = state.nightExercise || 0;
+state.unpausedWorkout = state.unpausedWorkout || 0;
+state.missions = state.missions || {};
+
+let current = 0;
+let remaining = 30;
+let interval = null;
+let paused = false;
+let missionFilter = "all";
+let exerciseFilter = "all";
+let workoutWasPaused = false;
+
+function today(){
+  return new Date().toISOString().slice(0,10);
+}
+
+function save(){
+  localStorage.setItem("soloFitnessState",JSON.stringify(state));
+}
+
+function resetDailyIfNeeded(){
+  const t = today();
+  if(state.day !== t){
+    state.day = t;
+    state.todayExercises = 0;
+    state.todayMissions = 0;
+    state.todayWorkout = false;
+    state.todaySeconds = 0;
+    state.missions = {};
+    state.unpausedWorkout = 0;
+    save();
+  }
+}
+
+function updateStreak(){
+  const t = today();
+  if(state.lastDay === t) return;
+
+  if(state.lastDay){
+    const a = new Date(state.lastDay);
+    const b = new Date(t);
+    const diff = Math.round((b-a)/86400000);
+    state.streak = diff === 1 ? state.streak + 1 : 1;
+  }else{
+    state.streak = 1;
+  }
+  state.lastDay = t;
+}
+
+function getLevelInfo(xp){
+  // Cada nível exige progressivamente mais XP.
+  // Nível 1: 0-99, nível 2: 100-249, nível 3: 250-449...
+  let level = 1;
+  let totalForNext = 100;
+  let previousThreshold = 0;
+
+  while(xp >= totalForNext){
+    level++;
+    previousThreshold = totalForNext;
+    totalForNext += 100 + (level - 1) * 50;
+  }
+
+  const currentXP = xp - previousThreshold;
+  const needed = totalForNext - previousThreshold;
+  const percent = Math.min(100, (currentXP / needed) * 100);
+
+  const ranks = [
+    "RECRUIT",
+    "SCOUT",
+    "OPERATIVE",
+    "VETERAN",
+    "ELITE",
+    "SPECIALIST",
+    "COMMANDER",
+    "TACTICIAN",
+    "GUARDIAN",
+    "LEGEND"
+  ];
+
+  const rank = ranks[Math.min(level - 1, ranks.length - 1)];
+
+  return {
+    level,
+    rank,
+    currentXP,
+    needed,
+    percent,
+    totalForNext,
+    previousThreshold
+  };
+}
+
+function renderLevel(){
+  const info=getLevelInfo(state.xp);
+  document.getElementById("level").textContent=info.level;
+  document.getElementById("levelBig").textContent=info.level;
+  document.getElementById("levelRank").textContent=info.rank;
+  document.getElementById("levelTitle").textContent=info.rank;
+  document.getElementById("levelProgress").style.width=info.percent+"%";
+  document.getElementById("levelPercent").textContent=Math.floor(info.percent)+"%";
+  document.getElementById("xpProgressText").textContent=info.currentXP+" / "+info.needed+" XP";
+  document.getElementById("levelNext").textContent=(info.needed-info.currentXP)+" XP para o próximo nível";
+  document.getElementById("levelMilestones").innerHTML=[1,2,3,4,5,7,10,15,20].map(l=>
+    `<div class="milestone ${info.level>=l?"unlocked":""}"><strong>LVL ${l}</strong>${info.level>=l?"UNLOCKED":"LOCKED"}</div>`).join("");
+}
+
+const achievements = [
+  {id:"a1",icon:"◉",title:"FIRST SIGNAL",desc:"Complete seu primeiro exercício.",metric:"completedExercises",goal:1},
+  {id:"a2",icon:"✦",title:"TEN ACTIVE",desc:"Complete 10 exercícios.",metric:"completedExercises",goal:10},
+  {id:"a3",icon:"⚡",title:"CARDIO HACKER",desc:"Complete 10 exercícios de cardio.",metric:"cardioExercises",goal:10},
+  {id:"a4",icon:"◇",title:"CORE LOCK",desc:"Complete 10 exercícios de core.",metric:"coreExercises",goal:10},
+  {id:"a5",icon:"▣",title:"LEGWORK",desc:"Complete 10 exercícios de pernas.",metric:"legsExercises",goal:10},
+  {id:"a6",icon:"◆",title:"UPLINK",desc:"Complete 10 exercícios superiores.",metric:"upperExercises",goal:10},
+  {id:"a7",icon:"✺",title:"LOW PROFILE",desc:"Complete 3 exercícios de mobilidade.",metric:"mobilityExercises",goal:3},
+  {id:"a8",icon:"⌁",title:"FIELD VETERAN",desc:"Complete 5 treinos completos.",metric:"workouts",goal:5},
+  {id:"a9",icon:"🔥",title:"SEVEN DAYS",desc:"Mantenha 7 dias de sequência.",metric:"streak",goal:7},
+  {id:"a10",icon:"⚙",title:"LEVEL FIVE",desc:"Alcance o nível 5.",metric:"level",goal:5}
+];
+
+const unlocks = [
+  {level:1,name:"BASE PROTOCOL"},
+  {level:2,name:"SCOUT MISSIONS"},
+  {level:3,name:"OPERATIVE MODE"},
+  {level:4,name:"VETERAN CHALLENGES"},
+  {level:5,name:"ELITE PROTOCOL"},
+  {level:7,name:"COMMAND MISSIONS"},
+  {level:10,name:"LEGEND ARCHIVE"},
+  {level:15,name:"BLACK NETWORK"}
+];
+
+function achievementValue(metric){
+  const info=getLevelInfo(state.xp);
+  return ({completedExercises:state.completedExercises,cardioExercises:state.cardioExercises,
+    coreExercises:state.coreExercises,legsExercises:state.legsExercises,upperExercises:state.upperExercises,
+    mobilityExercises:state.mobilityExercises,workouts:state.workouts,streak:state.streak,level:info.level})[metric]||0;
+}
+
+function renderAgent(){
+  const info=getLevelInfo(state.xp);
+  document.getElementById("agentRank").textContent=info.rank+" // LVL "+info.level;
+  document.getElementById("agentExercises").textContent=state.completedExercises;
+  document.getElementById("agentWorkouts").textContent=state.workouts;
+  document.getElementById("agentStreak").textContent=state.streak;
+  document.getElementById("agentXP").textContent=state.xp+" XP";
+  document.getElementById("agentProgress").style.width=info.percent+"%";
+
+  document.getElementById("achievements").innerHTML=achievements.map(a=>{
+    const unlocked=achievementValue(a.metric)>=a.goal;
+    return `<div class="achievement-card ${unlocked?"unlocked":"locked"}">
+      <div class="achievement-icon">${a.icon}</div><h3>${a.title}</h3><p>${a.desc}</p>
+      <div class="achievement-status">${unlocked?"UNLOCKED // CONQUISTADA":"LOCKED // "+achievementValue(a.metric)+"/"+a.goal}</div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("unlocks").innerHTML=unlocks.map(u=>
+    `<div class="unlock-card ${info.level>=u.level?"unlocked":""}">
+      <div class="unlock-lvl">LVL ${u.level}</div><div class="unlock-name">${u.name}</div>
+    </div>`).join("");
+}
+
+function renderStats(){
+  document.getElementById("completed").textContent = state.completed;
+  document.getElementById("streak").textContent = state.streak + " 🔥";
+  document.getElementById("xp").textContent = state.xp;
+  document.getElementById("workouts").textContent = state.workouts;
+  renderLevel();
+  renderAgent();
+}
+
+function missionValue(metric){
+  const info=getLevelInfo(state.xp);
+  return ({todayExercises:state.todayExercises,todayWorkout:state.todayWorkout?1:0,todaySeconds:state.todaySeconds,
+  todayMissions:state.todayMissions,completedExercises:state.completedExercises,totalSeconds:state.totalSeconds,
+  workouts:state.workouts,streak:state.streak,mobilityExercises:state.mobilityExercises,legsExercises:state.legsExercises,
+  coreExercises:state.coreExercises,cardioExercises:state.cardioExercises,upperExercises:state.upperExercises,
+  nightExercise:state.nightExercise,unpausedWorkout:state.unpausedWorkout,level:info.level})[metric]||0;
+}
+function missionEligible(m){return missionValue(m.metric)>=m.goal}
+function renderMissions(){
+  const container=document.getElementById("missions");
+  const list=missionTemplates.filter(m=>missionFilter==="all"||m.type===missionFilter);
+  container.innerHTML="";
+  list.forEach(m=>{
+    const done=!!state.missions[m.id],eligible=missionEligible(m),progress=Math.min(1,missionValue(m.metric)/m.goal);
+    let value=missionValue(m.metric);
+    let valueText=m.metric.includes("Seconds")?Math.floor(value/60)+" min":Math.min(value,m.goal);
+    const el=document.createElement("article");
+    el.className="mission"+(done?" done":"")+(!done&&!eligible?" locked":"");
+    el.innerHTML=`<div class="mission-top"><div class="mission-icon">${m.icon}</div><div>
+      <div class="mission-type">${m.type.toUpperCase()}</div><h3>${m.title}</h3><p>${m.desc}</p></div></div>
+      <div class="progress"><i style="width:${progress*100}%"></i></div>
+      <div class="mission-meta"><span class="reward">+${m.reward} XP</span>
+      <span style="color:var(--dim);font-size:10px">${valueText} / ${m.goal}${m.metric.includes("Seconds")?" min":""}</span>
+      <button ${done||!eligible?"disabled":""} onclick="claimMission('${m.id}')">${done?"CONCLUÍDA":eligible?"RESGATAR":"BLOQUEADA"}</button></div>`;
+    container.appendChild(el);
+  });
+}
+function setMissionFilter(filter){
+  missionFilter=filter;
+  document.querySelectorAll("[data-mission-filter]").forEach(b=>b.classList.toggle("active",b.dataset.missionFilter===filter));
+  renderMissions();
+}
+
+function claimMission(id){
+  const m=missionTemplates.find(x=>x.id===id);
+  if(!m||state.missions[id])return;
+  if(!missionEligible(m)){toast("MISSÃO AINDA NÃO LIBERADA.");return}
+  const oldLevel=getLevelInfo(state.xp).level;
+  state.missions[id]=true;state.completed++;state.xp+=m.reward;state.todayMissions++;
+  save();renderAll();
+  const newLevel=getLevelInfo(state.xp).level;
+  newLevel>oldLevel?levelUp(newLevel):toast("MISSÃO CONCLUÍDA // +"+m.reward+" XP");
+}
+
+function levelUp(level){
+  const box = document.querySelector(".level-box");
+  box.classList.remove("level-up");
+  void box.offsetWidth;
+  box.classList.add("level-up");
+
+  const info = getLevelInfo(state.xp);
+  toast("LEVEL UP // LVL " + level + " // " + info.rank);
+}
+
+function setExerciseFilter(filter){
+  exerciseFilter=filter;
+  document.querySelectorAll("[data-exercise-filter]").forEach(b=>b.classList.toggle("active",b.dataset.exerciseFilter===filter));
+  renderExercises();
+}
+function renderExercises(){
+  const box=document.getElementById("exerciseList");
+  const list=exercises.filter(e=>exerciseFilter==="all"||e.cat===exerciseFilter);
+  document.getElementById("exerciseCount").textContent=list.length+" EXERCÍCIOS // SEM EQUIPAMENTO";
+  box.innerHTML="";
+  list.forEach(e=>{
+    const index=exercises.indexOf(e),el=document.createElement("article");
+    el.className="exercise";
+    el.innerHTML=`<span class="exercise-badge">${e.difficulty}</span><div class="num">EXERCISE_${String(index+1).padStart(2,"0")}</div>
+      <div class="exercise-icon">${e.icon}</div><h3>${e.name}</h3><p>${e.desc}</p>
+      <div class="exercise-info"><span>${e.reps}</span><span>${e.time}s</span></div>
+      <div class="exercise-extra"><span>${e.cat.toUpperCase()}</span><span class="xp-chip">+${e.xp} XP</span></div>
+      <button onclick="startExercise(${index})">EXECUTAR →</button>`;
+    box.appendChild(el);
+  });
+}
+
+function startWorkout(){
+  current=0;state.todayWorkout=false;workoutWasPaused=false;openWorkout();
+}
+
+function startExercise(index){
+  current=index;workoutWasPaused=false;openWorkout();
+}
+
+function openWorkout(){
+  const panel=document.getElementById("workoutPanel");
+  panel.classList.add("active");
+  panel.scrollIntoView({behavior:"smooth",block:"center"});
+  loadExercise();
+}
+
+function loadExercise(){
+  clearInterval(interval);
+  paused=false;
+  document.getElementById("pauseBtn").textContent="PAUSAR";
+
+  const e=exercises[current];
+  remaining=e.time;
+
+  document.getElementById("activeName").textContent=e.name;
+  document.getElementById("stepLabel").textContent=
+    String(current+1).padStart(2,"0")+" / "+String(exercises.length).padStart(2,"0");
+
+  updateTimer();
+  updateWorkoutProgress();
+
+  interval=setInterval(()=>{
+    if(paused)return;
+    remaining--;
+    state.totalSeconds++;state.todaySeconds++;
+    updateTimer();
+
+    if(remaining<=0){
+      clearInterval(interval);
+      completeExercise();
+    }
+  },1000);
+}
+
+function completeExercise(){
+  const e=exercises[current];
+  const oldLevel=getLevelInfo(state.xp).level;
+  state.todayExercises++;state.completedExercises++;state.xp+=e.xp;
+  if(e.cat==="legs")state.legsExercises++;
+  if(e.cat==="core")state.coreExercises++;
+  if(e.cat==="cardio")state.cardioExercises++;
+  if(e.cat==="upper")state.upperExercises++;
+  if(e.cat==="mobility")state.mobilityExercises++;
+  const hour=new Date().getHours();
+  if(hour>=20||hour<5)state.nightExercise=1;
+  save();renderAll();
+  const newLevel=getLevelInfo(state.xp).level;
+  if(newLevel>oldLevel)levelUp(newLevel);
+  if(current<exercises.length-1){
+    if(newLevel<=oldLevel)toast(e.name+" CONCLUÍDO // +"+e.xp+" XP");
+    current++;loadExercise();
+  }else finishWorkout();
+}
+
+function finishWorkout(){
+  clearInterval(interval);
+  const oldLevel=getLevelInfo(state.xp).level;
+  state.workouts++;state.todayWorkout=true;state.xp+=100;
+  if(!workoutWasPaused)state.unpausedWorkout=1;
+  updateStreak();save();renderAll();
+  const newLevel=getLevelInfo(state.xp).level;
+  newLevel>oldLevel?levelUp(newLevel):toast("PROTOCOLO COMPLETO // +100 XP");
+  document.getElementById("workoutPanel").classList.remove("active");
+}
+
+function nextExercise(){
+  if(current<exercises.length-1){
+    current++;
+    loadExercise();
+  }else finishWorkout();
+}
+
+function previousExercise(){
+  if(current>0){
+    current--;
+    loadExercise();
+  }
+}
+
+function toggleTimer(){
+  paused=!paused;if(paused)workoutWasPaused=true;
+  document.getElementById("pauseBtn").textContent=paused?"RETOMAR":"PAUSAR";
+}
+
+function updateTimer(){
+  const min=Math.floor(remaining/60);
+  const sec=remaining%60;
+  document.getElementById("timer").textContent=
+    String(min).padStart(2,"0")+":"+String(sec).padStart(2,"0");
+}
+
+function updateWorkoutProgress(){
+  document.getElementById("workoutProgress").style.width=
+    ((current)/exercises.length*100)+"%";
+}
+
+function toast(message){
+  const t=document.getElementById("toast");
+  t.textContent=message;
+  t.classList.add("show");
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>t.classList.remove("show"),2500);
+}
+
+function renderAll(){
+  renderStats();
+  renderMissions();
+  renderExercises();
+}
+
+resetDailyIfNeeded();
+document.getElementById("missionDate").textContent=
+  new Date().toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"});
+renderAll();
+</script>
+</body>
+</html>
